@@ -12,11 +12,35 @@
   "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
-    "commands": [{
-      "command": "folder-tree-pro.helloWorld",
-      "title": "Hello World"
-    }]
+    "commands": [
+      {
+        "command": "folder-tree-pro.generate",
+        "title": "Generate Folder Tree"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "folder-tree-pro.generate",
+          "when": "true"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "folder-tree-pro.generate",
+          "when": "explorerResourceIsFolder",
+          "group": "z_commands"
+        },
+        {
+          "command": "folder-tree-pro.generate",
+          "when": "explorerViewletVisible && !explorerResourceIsFolder",
+          "group": "z_commands"
+        }
+      ]
+    }
   },
+  "icon": "images/icon.png",
+
   "scripts": {
     "lint": "eslint .",
     "pretest": "npm run lint",

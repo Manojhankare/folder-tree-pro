@@ -1,65 +1,113 @@
-# folder-tree-pro README
+# 📁 Folder Tree Pro - VS Code Extension
 
-This is the README for your extension "folder-tree-pro". After writing up a brief description, we recommend including the following sections.
+Generate clean, readable ASCII folder trees directly inside VS Code.
 
-## Features
+Perfect for documentation, README files, sharing project structure, onboarding new developers, or quickly understanding a directory layout.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+Also ideal for AI workflows - easily export your project structure for LLMs to analyze, debug, refactor, or generate code with better context.
 
-For example if there is an image subfolder under your extension project workspace:
+Use it whenever you need:
+- Project structure previews for PRs or code reviews
+- Clean directory trees for technical documentation
+- Quick snapshots of large codebases
+- Inputting folder layouts into ChatGPT or other LLMs
+- Sharing architecture overviews with your team
+- Better visibility during refactoring or planning
 
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
-
-## Requirements
-
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+Simple, fast, and reliable – a must-have tool for anyone working with code.
 
 ---
 
-## Working with Markdown
+## ✨ Features
 
-You can author your README using Visual Studio Code.  Here are some useful editor keyboard shortcuts:
+- **Generate folder trees in 3 modes:**
+  - **All** (Directories + Files)
+  - **Only Directories**
+  - **Ignore Folders** (e.g. `node_modules`, `.git`, `dist`)
+- **Right-click support**
+  - Right-click any folder → generate tree for that folder
+  - Right-click empty area in Explorer → tree for whole workspace
+- **Command Palette support**
+- **Automatic clipboard copy**
+  - Your generated tree is also copied to clipboard.
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux)
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux)
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets
+---
 
-## For more information
+## 📄 Example Output
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+```
+my-project
+├── src
+│   ├── components
+│   └── utils
+├── public
+└── package.json
+```
 
-**Enjoy!**
+---
+
+## 🎯 Usage
+
+### Method 1 — Right-Click
+
+- Right-click a folder in Explorer → Generate Folder Tree
+- Right-click empty space in Explorer → Generate full workspace tree
+
+### Method 2 — Command Palette
+
+- Press `Ctrl + Shift + P` → search for:  
+  `Generate Folder Tree`
+- Select your preferred mode:
+  - All
+  - Only Directories
+  - Ignore Folders
+
+---
+
+## 🛠 Requirements
+
+No external dependencies. Works out of the box on all platforms.
+
+---
+
+## ⚙ Extension Settings
+
+Currently, this extension does **not** add user-configurable settings.  
+Future versions may include:
+- Default ignore list
+- Default mode selection
+- Output format settings
+
+---
+
+## 🐞 Known Issues
+
+No known issues at the moment.  
+If you find a bug, please open an issue in the GitHub repo.
+
+---
+
+## 🚀 Release Notes
+
+### 0.0.1
+
+- Initial release
+- Added folder/file tree generation
+- Added ignore-folder mode
+- Right-click Explorer support
+- Command Palette integration
+- Clipboard auto-copy
+- Icon support
+
+---
+
+## ❤️ Contribution
+
+Feel free to open PRs or issues.  
+Suggestions welcome!
+
+---
+
+## 📄 License
+
+MIT License

@@ -1,36 +1,96 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
-const vscode = require('vscode');
+const vscode = require("vscode");
+const fs = require("fs");
+const path = require("path");
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
+function generateTree(dir, options, prefix = "") {
+  const items = fs.readdirSync(dir);
 
-/**
- * @param {vscode.ExtensionContext} context
- */
-function activate(context) {
+  return items
+    .filter(item => !options.ignore.includes(item))
+    .map((item, index) => {
+      const fullPath = path.join(dir, item);
+      const isDir = fs.statSync(fullPath).isDirectory();
+      const isLast = index === items.length - 1;
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "folder-tree-pro" is now active!');
+      const connector = isLast ? "└── " : "├── ";
+      const nextPrefix = isLast ? "    " : "│   ";
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with  registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('folder-tree-pro.helloWorld', function () {
-		// The code you place here will be executed every time your command is executed
-
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from folder-tree-pro!');
-	});
-
-	context.subscriptions.push(disposable);
+      if (isDir) {
+        return (
+          prefix +
+          connector +
+          item +
+          "\n" +
+          generateTree(fullPath, options, prefix + nextPrefix)
+        );
+      } else if (options.showFiles) {
+        return prefix + connector + item;
+      }
+      return "";
+    })
+    .filter(Boolean)
+    .join("\n");
 }
 
-// This method is called when your extension is deactivated
-function deactivate() {}
+async function activate(context) {
+	let disposable = vscode.commands.registerCommand(
+	"folder-tree-pro.generate",
+	async (uri) => {
+		const clickedPath = uri?.fsPath;
+
+		const workspace = vscode.workspace.workspaceFolders;
+		if (!workspace) {
+		vscode.window.showErrorMessage("Open a folder first.");
+		return;
+		}
+		const targetDir = clickedPath ? clickedPath : workspace[0].uri.fsPath;
+		const choice = await vscode.window.showQuickPick(
+		[
+			{ label: "1️⃣ All (Directories + Files)", value: "all" },
+			{ label: "2️⃣ Only Directories", value: "dirs" },
+			{ label: "3️⃣ Ignore Folders", value: "ignore" }
+		],
+		{ placeHolder: "Choose how to generate tree" }
+		);
+
+		if (!choice) return;
+
+		let options = {
+		showFiles: choice.value === "all",
+		ignore: []
+		};
+
+		if (choice.value === "ignore") {
+		const ignoreInput = await vscode.window.showInputBox({
+			prompt: "Enter folders to ignore (comma separated)",
+			value: "node_modules,.git"
+		});
+
+		const mode = await vscode.window.showQuickPick(
+			[
+			{ label: "➕ With Files", value: "all" },
+			{ label: "📁 Only Folders", value: "dirs" }
+			],
+			{ placeHolder: "Choose output type after ignoring" }
+		);
+
+		options.showFiles = mode.value === "all";
+		options.ignore = ignoreInput.split(",").map(s => s.trim());
+		}
+		const tree =
+		path.basename(targetDir) + "\n" + generateTree(targetDir, options);
+		const doc = await vscode.workspace.openTextDocument({
+		content: tree,
+		language: "plaintext"
+		});
+		await vscode.window.showTextDocument(doc);
+		// vscode.env.clipboard.writeText(tree);
+		vscode.window.showInformationMessage("Tree generated!");
+	}
+	);
+  context.subscriptions.push(disposable);
+}
 
 module.exports = {
-	activate,
-	deactivate
-}
+  activate
+};
