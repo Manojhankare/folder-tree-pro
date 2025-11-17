@@ -1,8 +1,14 @@
 {
   "name": "folder-tree-pro",
+  "publisher": "manoj-dev",
+
   "displayName": "folder-tree-pro",
   "description": "Folder Tree Pro is a lightweight VS Code extension that lets you instantly generate clean, readable ASCII folder trees for your workspace. Choose from three modes:",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Manojhankare/folder-tree-pro.git"
+  },
   "engines": {
     "vscode": "^1.106.0"
   },
